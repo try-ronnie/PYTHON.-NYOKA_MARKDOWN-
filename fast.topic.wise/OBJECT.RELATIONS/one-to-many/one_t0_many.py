@@ -28,6 +28,8 @@ shopper1 = Shopper('Alice')
 grocery1 = GroceryItem('cabbage' , 250)
 grocery2 = GroceryItem('cucumber' ,350)
 #this is where we append the instances we've created
+# this can be created as a method 
+
 shopper1.grocery_items.append(grocery1)
 shopper1.grocery_items.append(grocery2)
 
@@ -74,6 +76,7 @@ class Teacher:
 
 
 
+
 class Author:
     def __init__ (self , name):
         self.name = name
@@ -98,4 +101,31 @@ class Book :
         if not isinstance(value , Author):
             raise TypeError('make sure Author is an instance of its class')
     
+# a company contains its own sponsors
+# but also sponsors are the different organizations that .... well.... do sponsoring ... 
+# price is an attribute that
+class Company:
+    def __init__(self , name , price):
+        if isinstance(name , str) and isinstance(price , int):
+            self.name = name 
+            self.price = price 
+            self._sponsors = []
+        #NOTE - sponsors keeps the lists of the instances that the class sponsor made
+    # property makes like a method to be like a special attribute
+    #this is the getter ... it returns the value of the company sponsors
+    @property
+    def sponsors (self):
+        return self._sponsors
+    @sponsors.setter
+    def sponsors(self , value):
+        if isinstance(value , Sponsor):
+            self._sponsors.append(value)
+class Sponsor:
+    def __init__(self, name , value):
+        if isinstance(name,str) and isinstance(value , int):
+            self.name = name
+            self.value = value 
 
+     # inorder for one indivual company to know which sponser it has ....
+     
+    

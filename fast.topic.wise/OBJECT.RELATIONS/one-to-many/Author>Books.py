@@ -8,7 +8,7 @@ class Author:
     # if we would want to return all the books one author has created ...
 
     def author_books(self):
-        return [for book in books if Book.all.author == self]
+        return [book for book in books if Book.all.author == self]
     
 
 
