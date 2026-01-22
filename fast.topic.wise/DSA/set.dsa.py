@@ -38,3 +38,12 @@ class Myset :
         self.count = len(self.dict)  # Update count to match remaining items
         return self.dict  # this is to return the update value in the dict#
     
+    # making a human readable format
+    def __str__(self):
+        set_list = []
+        for keys , value in self.dict.items():
+            set_list.append(str(keys))
+        return f'My set {{{",".join(set_list)}}}'
+    
+    # so the str 
+    
